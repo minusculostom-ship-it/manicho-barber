@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manicho Barber Shop | Ambato, Ecuador</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#D99B26',
+                            600: '#B87D14',
+                            700: '#8F5E0B',
+                        },
+                        dark: {
+                            950: '#09090B',
+                            900: '#121215',
+                            800: '#1A1A1F',
+                            700: '#27272E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .hero-bg {
+            background-color: #09090B;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(217, 155, 38, 0.18), transparent),
+                linear-gradient(to bottom, rgba(9, 9, 11, 0.75), #09090B);
+        }
+
+        .loyalty-card-bg {
+            background: linear-gradient(135deg, #1b1b20 0%, #0f0f12 60%, #1c160c 100%);
+            background-image:
+                radial-gradient(circle at 85% 15%, rgba(217, 155, 38, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(217, 155, 38, 0.08) 0%, transparent 40%),
+                linear-gradient(135deg, #1b1b20 0%, #0f0f12 60%, #1c160c 100%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D99B26;
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-zinc-100 font-sans antialiased selection:bg-gold-500 selection:text-dark-950">
+
+    <!-- 1. BARRA DE NAVEGACIÓN FIJA -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-dark-950/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-dark-950 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-scissors text-lg -rotate-45"></i>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-wide text-white">MANICHO</span>
+                        <span class="text-[10px] tracking-[0.25em] text-gold-400 uppercase font-semibold">Barber Shop</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#inicio" class="hover:text-gold-400 transition">Inicio</a>
+                    <a href="#servicios" class="hover:text-gold-400 transition">Servicios</a>
+                    <a href="#fidelidad" class="hover:text-gold-400 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-crown text-gold-500 text-xs"></i>
+                        Fidelidad
+                    </a>
+                    <a href="#horarios" class="hover:text-gold-400 transition">Horarios y Ubicación</a>
+                </nav>
+
+                <!-- Botón Agendar + Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20quiero%20agendar%20un%20turno" target="_blank" rel="noopener noreferrer"
+                       class="px-4 sm:px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-semibold text-sm transition shadow-lg shadow-gold-500/20 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Agendar</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-dark-800 border border-zinc-700 text-zinc-200 hover:text-gold-400 transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-t border-zinc-800 px-4 py-4 space-y-2 shadow-xl">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-dark-800 hover:text-gold-400 font-medium transition">Inicio</a>
+            <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-dark-800 hover:text-gold-400 font-medium transition">Servicios y Precios</a>
+            <a href="#fidelidad" class="mobile-link block px-4 py-3 rounded-xl text-gold-400 bg-gold-500/10 border border-gold-500/20 font-semibold transition">
+                <i class="fa-solid fa-crown mr-2"></i>Programa de Fidelidad (5 Sellos)
+            </a>
+            <a href="#horarios" class="mobile-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-dark-800 hover:text-gold-400 font-medium transition">Horarios y Ubicación</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO / INICIO -->
+        <section id="inicio" class="hero-bg relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+            <div class="absolute top-20 right-0 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-72 h-72 bg-gold-600/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dark-800/90 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Ambato, Ecuador • Cortes Profesionales</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-tight max-w-4xl mx-auto mb-6">
+                    Manicho <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-500 to-gold-400">Barber Shop</span>
+                </h1>
+
+                <p class="text-zinc-300 text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                    Estilo, precisión y el mejor servicio en Ambato. Disfruta una atención de primera y pregunta por nuestra tarjeta de fidelidad donde tu <strong class="text-gold-400 font-semibold">5.º corte es totalmente gratis</strong>.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20quiero%20agendar%20un%20turno" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold text-base transition shadow-xl shadow-gold-500/20 flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Agendar por WhatsApp</span>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Manicho+Barber+Shop+Ambato+Ecuador" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto px-8 py-4 rounded-xl bg-dark-800 hover:bg-dark-700 border border-zinc-700 text-white font-semibold text-base transition flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-map-location-dot text-gold-400"></i>
+                        <span>Ver Ubicación</span>
+                    </a>
+                </div>
+
+                <!-- Destacados -->
+                <div class="mt-14 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto pt-8 border-t border-zinc-800/80">
+                    <div class="p-3">
+                        <p class="text-gold-400 font-serif text-2xl sm:text-3xl font-bold">5 Sellos</p>
+                        <p class="text-zinc-400 text-xs sm:text-sm mt-1">Y tu 5.º corte es gratis</p>
+                    </div>
+                    <div class="p-3">
+                        <p class="text-gold-400 font-serif text-2xl sm:text-3xl font-bold">100%</p>
+                        <p class="text-zinc-400 text-xs sm:text-sm mt-1">Precisión y detalle</p>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 p-3">
+                        <p class="text-gold-400 font-serif text-2xl sm:text-3xl font-bold">Ambato</p>
+                        <p class="text-zinc-400 text-xs sm:text-sm mt-1">Sector Matriz</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICIOS Y PRECIOS -->
+        <section id="servicios" class="py-20 bg-dark-900 border-y border-zinc-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em]">Menú de Servicios</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Servicios y Precios</h2>
+                    <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+                        Atención personalizada con herramientas esterilizadas y productos de calidad. Reserva tu cita con un solo toque.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Degradado / Fade -->
+                    <div class="group bg-dark-950 border border-gold-500/40 rounded-2xl p-6 transition duration-300 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-gold-500 text-dark-950 text-[10px] font-bold uppercase tracking-wider">Popular</div>
+                        <div>
+                            <div class="flex items-start justify-between mb-4 mt-2">
+                                <div class="w-12 h-12 rounded-xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-bolt text-xl"></i>
+                                </div>
+                                <span class="font-serif text-2xl font-bold text-gold-400">$5.00</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Degradado / Fade</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Low, Mid o High Fade con transición perfecta, navaja en contornos y acabado profesional.</p>
+                        </div>
+                        <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20deseo%20agendar%20un%20Degradado%20/%20Fade%20($5.00)" target="_blank" rel="noopener noreferrer"
+                           class="mt-6 w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold text-sm text-center transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Agendar este servicio</span>
+                        </a>
+                    </div>
+
+                    <!-- Corte Clásico -->
+                    <div class="group bg-dark-950 border border-zinc-800 hover:border-gold-500/50 rounded-2xl p-6 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-scissors text-xl"></i>
+                                </div>
+                                <span class="font-serif text-2xl font-bold text-gold-400">$5.00</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Corte Clásico</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Corte tradicional a tijera y máquina, acabado limpio en patillas y nuca, peinado con producto.</p>
+                        </div>
+                        <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20deseo%20agendar%20un%20Corte%20Cl%C3%A1sico%20($5.00)" target="_blank" rel="noopener noreferrer"
+                           class="mt-6 w-full py-2.5 rounded-xl bg-dark-800 hover:bg-gold-500 text-zinc-200 hover:text-dark-950 font-semibold text-sm text-center transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Agendar este servicio</span>
+                        </a>
+                    </div>
+
+                    <!-- Arreglo de Barba -->
+                    <div class="group bg-dark-950 border border-zinc-800 hover:border-gold-500/50 rounded-2xl p-6 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-hot-tub-person text-xl"></i>
+                                </div>
+                                <span class="font-serif text-2xl font-bold text-gold-400">$4.00</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Arreglo de Barba</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Perfilado de barba con navaja, toalla caliente relajante, bálsamo y loción aftershave.</p>
+                        </div>
+                        <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20deseo%20agendar%20un%20Arreglo%20de%20Barba%20($4.00)" target="_blank" rel="noopener noreferrer"
+                           class="mt-6 w-full py-2.5 rounded-xl bg-dark-800 hover:bg-gold-500 text-zinc-200 hover:text-dark-950 font-semibold text-sm text-center transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Agendar este servicio</span>
+                        </a>
+                    </div>
+
+                    <!-- Ondulación -->
+                    <div class="group bg-dark-950 border border-zinc-800 hover:border-gold-500/50 rounded-2xl p-6 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-water text-xl"></i>
+                                </div>
+                                <span class="font-serif text-2xl font-bold text-gold-400">$20.00</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Ondulación</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Ondulado permanente profesional para dar textura, volumen y rizos definidos con acabado duradero.</p>
+                        </div>
+                        <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20deseo%20agendar%20una%20Ondulaci%C3%B3n%20($20.00)" target="_blank" rel="noopener noreferrer"
+                           class="mt-6 w-full py-2.5 rounded-xl bg-dark-800 hover:bg-gold-500 text-zinc-200 hover:text-dark-950 font-semibold text-sm text-center transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Agendar este servicio</span>
+                        </a>
+                    </div>
+
+                    <!-- Tintes -->
+                    <div class="group bg-dark-950 border border-zinc-800 hover:border-gold-500/50 rounded-2xl p-6 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-palette text-xl"></i>
+                                </div>
+                                <span class="font-serif text-2xl font-bold text-gold-400">$25.00</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Tintes</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Coloración completa, mechas o platinados con productos de alta calidad para cuidar tu cabello.</p>
+                        </div>
+                        <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20deseo%20agendar%20un%20Tinte%20($25.00)" target="_blank" rel="noopener noreferrer"
+                           class="mt-6 w-full py-2.5 rounded-xl bg-dark-800 hover:bg-gold-500 text-zinc-200 hover:text-dark-950 font-semibold text-sm text-center transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Agendar este servicio</span>
+                        </a>
+                    </div>
+
+                    <!-- Cortes de Mujer -->
+                    <div class="group bg-dark-950 border border-zinc-800 hover:border-gold-500/50 rounded-2xl p-6 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-spa text-xl"></i>
+                                </div>
+                                <span class="font-serif text-2xl font-bold text-gold-400">$10.00</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Cortes de Mujer</h3>
+                            <p class="text-zinc-400 text-sm leading-relaxed">Cortes modernos, capas, puntas y estilizado personalizado según tu tipo de cabello y estilo.</p>
+                        </div>
+                        <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20deseo%20agendar%20un%20Corte%20de%20Mujer%20($10.00)" target="_blank" rel="noopener noreferrer"
+                           class="mt-6 w-full py-2.5 rounded-xl bg-dark-800 hover:bg-gold-500 text-zinc-200 hover:text-dark-950 font-semibold text-sm text-center transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Agendar este servicio</span>
+                        </a>
+                    </div>
+
+                    <!-- Depilaciones -->
+                    <div class="group bg-dark-950 border border-zinc-800 hover:border-gold-500/50 rounded-2xl p-6 transition duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 shrink-0 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Depilaciones</h3>
+                                    <p class="text-zinc-400 text-sm mt-1">Depilación facial o corporal rápida y cuidadosa. Precio de $4.00 según la zona a tratar.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between sm:justify-end gap-5 pt-2 sm:pt-0">
+                                <div class="text-left sm:text-right">
+                                    <span class="font-serif text-2xl font-bold text-gold-400 block leading-none">$4.00</span>
+                                    <span class="text-[11px] text-zinc-400">según la zona</span>
+                                </div>
+                                <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20deseo%20agendar%20una%20Depilaci%C3%B3n%20($4.00%20seg%C3%BAn%20la%20zona)" target="_blank" rel="noopener noreferrer"
+                                   class="px-5 py-2.5 rounded-xl bg-dark-800 hover:bg-gold-500 text-zinc-200 hover:text-dark-950 font-semibold text-sm transition flex items-center gap-2 whitespace-nowrap">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>Agendar</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROGRAMA DE FIDELIDAD (SOLO LECTURA) -->
+        <section id="fidelidad" class="py-20 bg-dark-950">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="loyalty-card-bg relative rounded-3xl p-7 sm:p-12 border border-gold-500/40 shadow-2xl overflow-hidden">
+                    <!-- Esquinas decorativas doradas -->
+                    <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-gold-500/40 rounded-tl-3xl pointer-events-none"></div>
+                    <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-gold-500/40 rounded-br-3xl pointer-events-none"></div>
+
+                    <div class="text-center max-w-2xl mx-auto mb-10 relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">
+                            <i class="fa-solid fa-crown"></i>
+                            <span>Programa de Recompensas</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">
+                            Tarjeta de Fidelidad Digital
+                        </h2>
+                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                            Premiamos tu preferencia. Acumula <strong class="text-gold-400">5 sellos digitales</strong> en tus visitas y tu <strong class="text-gold-400">5.º corte es totalmente GRATIS</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Vista ilustrativa de los 5 espacios (Solo lectura) -->
+                    <div class="grid grid-cols-5 gap-2.5 sm:gap-5 max-w-2xl mx-auto mb-10 relative z-10">
+                        <div class="aspect-square rounded-2xl bg-gold-500/15 border-2 border-gold-500 flex flex-col items-center justify-center p-2">
+                            <i class="fa-solid fa-scissors text-gold-400 -rotate-45 text-lg sm:text-2xl mb-1"></i>
+                            <span class="text-[9px] sm:text-xs font-bold text-gold-300 uppercase">Visita 1</span>
+                        </div>
+                        <div class="aspect-square rounded-2xl bg-gold-500/15 border-2 border-gold-500 flex flex-col items-center justify-center p-2">
+                            <i class="fa-solid fa-scissors text-gold-400 -rotate-45 text-lg sm:text-2xl mb-1"></i>
+                            <span class="text-[9px] sm:text-xs font-bold text-gold-300 uppercase">Visita 2</span>
+                        </div>
+                        <div class="aspect-square rounded-2xl bg-dark-950/70 border-2 border-dashed border-zinc-700 flex flex-col items-center justify-center p-2">
+                            <span class="text-sm sm:text-lg font-bold text-zinc-500">#3</span>
+                            <span class="text-[9px] sm:text-[10px] text-zinc-600 uppercase mt-0.5">Visita</span>
+                        </div>
+                        <div class="aspect-square rounded-2xl bg-dark-950/70 border-2 border-dashed border-zinc-700 flex flex-col items-center justify-center p-2">
+                            <span class="text-sm sm:text-lg font-bold text-zinc-500">#4</span>
+                            <span class="text-[9px] sm:text-[10px] text-zinc-600 uppercase mt-0.5">Visita</span>
+                        </div>
+                        <div class="aspect-square rounded-2xl bg-gold-500/20 border-2 border-gold-400 flex flex-col items-center justify-center p-2 ring-2 ring-gold-300/40">
+                            <i class="fa-solid fa-gift text-gold-300 text-lg sm:text-2xl mb-1"></i>
+                            <span class="text-[9px] sm:text-xs font-bold text-gold-300 uppercase">GRATIS</span>
+                        </div>
+                    </div>
+
+                    <!-- Nota y CTA -->
+                    <div class="max-w-xl mx-auto text-center bg-dark-950/60 border border-zinc-800 rounded-2xl p-5 sm:p-6 relative z-10">
+                        <p class="text-zinc-300 text-sm leading-relaxed mb-4">
+                            <i class="fa-solid fa-circle-info text-gold-400 mr-1.5"></i>
+                            <strong>¿Cómo funciona?</strong> Al momento de tu visita en la barbería, pídele a tu barbero que registre tu nombre o agregue el sello digital a tu tarjeta.
+                        </p>
+                        <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20quiero%20agendar%20mi%20corte%20y%20registrar%20mi%20tarjeta%20de%20fidelidad" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold text-sm transition shadow-lg shadow-gold-500/20">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Agendar y pedir mi tarjeta</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HORARIOS, TELÉFONO Y UBICACIÓN -->
+        <section id="horarios" class="py-20 bg-dark-900 border-t border-zinc-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.22em]">Visítanos en Ambato</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Horarios y Ubicación</h2>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
+                            Te esperamos en Ambato, Ecuador. Escríbenos por WhatsApp o llámanos para reservar tu turno sin esperas.
+                        </p>
+
+                        <div class="space-y-4">
+                            <!-- Dirección -> Google Maps -->
+                            <a href="https://www.google.com/maps/search/?api=1&query=Manicho+Barber+Shop+Ambato+Ecuador" target="_blank" rel="noopener noreferrer"
+                               class="flex items-start gap-4 p-4 rounded-2xl bg-dark-800 hover:bg-dark-700/80 border border-zinc-700/70 hover:border-gold-500/60 transition group">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-white flex items-center justify-between">
+                                        <span>Dirección</span>
+                                        <span class="text-xs text-gold-400 font-medium flex items-center gap-1">
+                                            Ver en Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </span>
+                                    </h4>
+                                    <p class="text-zinc-400 text-sm mt-0.5">Manicho Barber Shop • Sector Matriz, Ambato, Tungurahua, Ecuador.</p>
+                                </div>
+                            </a>
+
+                            <!-- Teléfono / WhatsApp -->
+                            <a href="tel:+593987225437"
+                               class="flex items-start gap-4 p-4 rounded-2xl bg-dark-800 hover:bg-dark-700/80 border border-zinc-700/70 hover:border-gold-500/60 transition group">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Teléfono / WhatsApp</h4>
+                                    <p class="text-gold-400 text-sm font-semibold mt-0.5">0987225437</p>
+                                </div>
+                            </a>
+
+                            <!-- Horarios -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-dark-800 border border-zinc-700/70">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="font-semibold text-white mb-2">Horarios de Atención</h4>
+                                    <div class="space-y-1.5 text-sm">
+                                        <div class="flex justify-between text-zinc-300">
+                                            <span>Lunes a Sábado</span>
+                                            <span class="text-gold-400 font-medium">09:30 AM – 08:00 PM</span>
+                                        </div>
+                                        <div class="flex justify-between text-zinc-300">
+                                            <span>Domingos y Feriados</span>
+                                            <span class="text-zinc-400 font-medium">10:00 AM – 05:00 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex flex-wrap gap-4">
+                            <a href="https://wa.me/593987225437?text=Hola%20Manicho%20Barber%20Shop,%20quiero%20agendar%20un%20turno" target="_blank" rel="noopener noreferrer"
+                               class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg flex items-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Manicho+Barber+Shop+Ambato+Ecuador" target="_blank" rel="noopener noreferrer"
+                               class="px-7 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold text-sm transition shadow-lg flex items-center gap-2.5">
+                                <i class="fa-solid fa-map-location-dot text-base"></i>
+                                <span>Cómo llegar</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta de marca -->
+                    <div class="bg-dark-950 border border-gold-500/30 rounded-3xl p-8 relative overflow-hidden shadow-2xl">
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl"></div>
+                        <div class="text-center py-8">
+                            <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-gold-400 to-gold-600 text-dark-950 flex items-center justify-center mx-auto mb-6 shadow-xl shadow-gold-500/20">
+                                <i class="fa-solid fa-scissors text-3xl -rotate-45"></i>
+                            </div>
+                            <h3 class="font-serif text-3xl font-bold text-white mb-2">Manicho Barber Shop</h3>
+                            <p class="text-gold-400 text-sm uppercase tracking-[0.25em] font-semibold mb-6">Ambato • Ecuador</p>
+                            <p class="text-zinc-400 text-sm max-w-sm mx-auto leading-relaxed mb-8">
+                                "Tu corte es nuestra firma. Ven, relájate y sal con el mejor estilo de la ciudad."
+                            </p>
+                            <a href="tel:+593987225437" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-dark-800 border border-zinc-700 hover:border-gold-500/50 text-zinc-200 text-sm transition">
+                                <i class="fa-solid fa-phone text-gold-400"></i>
+                                <span>0987225437</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. PIE DE PÁGINA -->
+    <footer class="bg-dark-950 border-t border-zinc-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-scissors text-gold-500 -rotate-45"></i>
+                <span class="font-serif text-zinc-200 font-semibold">Manicho Barber Shop</span>
+            </div>
+            <p>© <span id="current-year"></span> Manicho Barber Shop – Ambato, Ecuador. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+    </script>
+</body>
+</html>
